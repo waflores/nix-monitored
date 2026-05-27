@@ -128,7 +128,7 @@
       (system: pkgs: {
         packages.${system}.default = (pkgs.extend overlay).nix-monitored;
 
-        checks.${system}.nixosTest = pkgs.nixosTest {
+        checks.${system}.nixosTest = pkgs.testers.nixosTest {
           name = "nix-monitored";
           nodes = {
             withNotify = { pkgs, ... }: {
